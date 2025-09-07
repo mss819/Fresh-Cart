@@ -1,0 +1,43 @@
+<section class="pt-14">
+  <div class="container md:w-1/2 p-5 my-16 mx-auto rounded-3xl bg-gray-600">
+    <h1 class="text-center font-bold text-green-200 mb-3 mt-3 text-4xl">
+      LOGIN
+    </h1>
+    <div class="bg-gray-900 w-[200px] h-[2px] mx-auto mb-6"></div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" action="">
+      <app-input
+        [control]="loginForm.get('email')"
+        [idInput]="'email'"
+        [tybeInput]="'email'"
+        [labelInput]="'Email'"
+      ></app-input>
+
+      <app-input
+        [control]="loginForm.get('password')"
+        [idInput]="'password'"
+        [labelInput]="'Password'"
+      >
+        custom field should match the pattern</app-input
+      >
+
+      @if (errorMsg) {
+      <div
+        class="p-3 mb-4 text-lg text-center text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+        role="alert"
+      >
+        <span class="font-bold">{{ errorMsg }}</span>
+      </div>
+      }
+
+      <button
+        type="submit"
+        class="w-full bg-green-200 rounded-xl disabled:bg-gray-700 disabled:text-teal-50 disabled:cursor-not-allowed cursor-pointer p-2 text-gray-700 font-bold text-xl my-4"
+      >
+        Register @if (isLoading) {
+        <span><i class="fas fa-spinner animate-spin"></i></span>
+        }
+      </button>
+    </form>
+  </div>
+</section>

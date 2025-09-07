@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+.owl-theme .owl-nav {
+  transform: translateY(-175px) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.owl-theme .owl-nav [class*="owl-"] {
+  background-color: transparent;
+  color: rgb(171, 231, 171);
+}
+.owl-theme .owl-nav [class*="owl-"]:hover {
+  background-color: transparent;
+  color: rgb(171, 231, 171);
+}
+@layer components {
+  .mainInput {
+    @apply block px-2.5 pb-2.5 pt-4 w-full text-sm text-green-200 bg-transparent rounded-lg border-1 border-green-400 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600;
+  }
+  .mainLabel {
+    @apply absolute text-sm text-gray-300 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] dark:bg-gray-900 px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-3.5 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1;
+  }
+}

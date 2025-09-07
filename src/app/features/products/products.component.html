@@ -1,0 +1,19 @@
+<section class="py-16 border border-gray-300">
+  <div class="container mx-auto px-5 py-5">
+    <h3 class="text-4xl pb-5 text-green-500">PRODUCT LIST</h3>
+    <div class="parent grid sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      @for (product of productData | paginate: { id: 'foo', itemsPerPage:
+      pageSize, currentPage: p, totalItems: total} ; track product._id) {
+      <app-card [product]="product"></app-card>
+      }
+    </div>
+    <div class="flex justify-center my-4">
+      <pagination-controls
+        class="my-pagination"
+        id="foo"
+        (pageChange)="getProductData($event)"
+      >
+      </pagination-controls>
+    </div>
+  </div>
+</section>

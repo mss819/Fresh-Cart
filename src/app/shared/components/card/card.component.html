@@ -1,0 +1,47 @@
+<div
+  class="max-w-sm card overflow-hidden group/card bg-green-50 border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700"
+>
+  <span
+    [routerLink]="['/wishlist', product.slug, product.id]"
+    class="cursor-pointer"
+    ><i class="fa-solid fa-heart fa-lg"></i
+  ></span>
+  <div
+    [routerLink]="['/details', product.slug, product.id]"
+    class="cursor-pointer"
+  >
+    <img class="rounded-t-lg w-full" [src]="product.imageCover" alt="" />
+
+    <div class="p-5">
+      <h5 class="mb-2 text-1xl tracking-tight text-gray-900 dark:text-white">
+        <span class="text-green-700"> {{ product.category.name }}</span>
+      </h5>
+      <h5
+        class="mb-2 text-1xl font-bold tracking-tight text-gray-900 dark:text-white"
+      >
+        {{ product.title.split(" ", 2).join(" ") }}
+      </h5>
+      <p class="mb-3 line-clamp-2 text-sm text-gray-700 dark:text-gray-400">
+        {{ product.description }}
+      </p>
+      <div class="flex items-center justify-around">
+        <span>{{ product.price }}EGP</span>
+
+        <span
+          ><i class="fas fa-star text-yellow-400"></i
+          >{{ product.ratingsAverage }}</span
+        >
+      </div>
+    </div>
+  </div>
+  <div
+    class="px-4 translate-y-[130%] group-hover/card:translate-y-0 transition-all duration-200"
+  >
+    <button
+      type="button"
+      class="disabled:bg-gray-500 disabled:cursor-not-allowed cursor-pointer text-gray-900 bg-gradient-to-r w-full from-teal-200 to-lime-200 hover:bg-gradient-to-l hover:from-teal-200 hover:to-lime-200 dark:focus:ring-teal-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
+    >
+      Add To Cart
+    </button>
+  </div>
+</div>
